@@ -1,0 +1,2116 @@
+<!doctype html>
+<html lang="ru" data-theme="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Артём Сафронов — Frontend Developer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ─────────────────────────────────────────
+       1. VARIABLES & COLOR SCHEME
+    ───────────────────────────────────────── */
+      :root {
+        color-scheme: light dark;
+        font-size: 100%;
+
+        --bg-deep: light-dark(#f0f4f8, #080b12);
+        --bg-surface: light-dark(#ffffff, #0e1420);
+        --glass: light-dark(
+          rgba(255, 255, 255, 0.82),
+          rgba(255, 255, 255, 0.055)
+        );
+        --glass-border: light-dark(
+          rgba(255, 255, 255, 0.95),
+          rgba(255, 255, 255, 0.09)
+        );
+        --glass-shadow: light-dark(
+          0 25px 55px -15px rgba(0, 0, 0, 0.12),
+          0 22px 48px rgba(0, 0, 0, 0.28)
+        );
+        --glass-inset-l:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+          inset -6px -6px 14px rgba(0, 113, 227, 0.06);
+        --glass-inset-d: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        --text-primary: light-dark(#1c2526, #f0f4ff);
+        --text-body: light-dark(#475569, #8b9ab8);
+        --text-meta: light-dark(
+          rgba(71, 85, 105, 0.65),
+          rgba(139, 154, 184, 0.6)
+        );
+        --accent: light-dark(#0071e3, #00d4ff);
+        --accent-glow: light-dark(
+          rgba(0, 113, 227, 0.14),
+          rgba(0, 212, 255, 0.18)
+        );
+        --accent-subtle: light-dark(
+          rgba(0, 113, 227, 0.09),
+          rgba(0, 212, 255, 0.09)
+        );
+        --accent-border: light-dark(
+          rgba(0, 113, 227, 0.32),
+          rgba(0, 212, 255, 0.32)
+        );
+        --hero-border: light-dark(
+          rgba(0, 0, 0, 0.08),
+          rgba(255, 255, 255, 0.07)
+        );
+        --sidebar-bg: light-dark(rgba(255, 255, 255, 0.6), #0e1420);
+        --chip-bg: light-dark(
+          rgba(255, 255, 255, 0.72),
+          rgba(255, 255, 255, 0.055)
+        );
+        --chip-border: light-dark(
+          rgba(0, 0, 0, 0.09),
+          rgba(255, 255, 255, 0.09)
+        );
+        --backdrop: blur(32px) saturate(180%);
+
+        --f-hero: clamp(36px, 5.5vw, 64px);
+        --f-2xs: clamp(7.5px, 0.55vw, 9px);
+        --f-xs: clamp(9px, 0.7vw, 10.5px);
+        --f-sm: clamp(10px, 0.8vw, 12px);
+        --f-base: clamp(11px, 0.9vw, 13.5px);
+        --f-md: clamp(12px, 1vw, 15px);
+        --r-card: 34px;
+        --r-inner: calc(34px - 12px);
+        --r-pill: 9999px;
+      }
+
+      /* ─────────────────────────────────────────
+       2. THEME TOGGLE (CSS-only via :has)
+    ───────────────────────────────────────── */
+      :root:has(#th-light:checked) {
+        color-scheme: light;
+      }
+      :root:has(#th-dark:checked) {
+        color-scheme: dark;
+      }
+
+      .theme-toggle {
+        position: fixed;
+        top: 18px;
+        right: 20px;
+        z-index: 100;
+        display: flex;
+        gap: 4px;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--r-pill);
+        padding: 4px 6px;
+        backdrop-filter: var(--backdrop);
+        -webkit-backdrop-filter: var(--backdrop);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      }
+      .theme-toggle label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+        font-size: 16px;
+        transition:
+          background 0.2s ease,
+          transform 0.15s ease,
+          color 0.2s ease;
+        user-select: none;
+        color: var(--text-body);
+      }
+      .theme-toggle label:hover {
+        color: var(--accent);
+      }
+      .theme-toggle label svg {
+        display: block;
+      }
+      .theme-toggle label:hover {
+        background: var(--accent-subtle);
+        transform: scale(1.08);
+      }
+      #th-auto:checked ~ .tl-auto,
+      #th-light:checked ~ .tl-light,
+      #th-dark:checked ~ .tl-dark {
+        background: var(--accent-subtle);
+        box-shadow: 0 0 0 1.5px var(--accent-border);
+        color: var(--accent);
+      }
+      #th-auto,
+      #th-light,
+      #th-dark {
+        display: none;
+      }
+
+      /* ─────────────────────────────────────────
+       3. RESET & BASE
+    ───────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        font-size: var(--f-base);
+        line-height: 1.72;
+        color: var(--text-body);
+        background: var(--bg-deep);
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+
+      /* ─────────────────────────────────────────
+       4. PAGE LAYOUT
+    ───────────────────────────────────────── */
+      .page {
+        width: 100%;
+        max-width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        position: relative;
+        background: var(--bg-deep);
+        display: grid;
+        grid-template-columns: 1fr 188px;
+        grid-template-rows: auto 1fr;
+      }
+
+      /* ─────────────────────────────────────────
+       5. AMBIENT GLOWS
+    ───────────────────────────────────────── */
+      .ambient {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .glow1,
+      .glow2 {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(130px);
+      }
+      .glow1 {
+        background: light-dark(
+          rgba(0, 113, 227, 0.12),
+          rgba(0, 212, 255, 0.16)
+        );
+        width: 680px;
+        height: 680px;
+        top: -20%;
+        left: -15%;
+        opacity: light-dark(0.8, 0.16);
+      }
+      .glow2 {
+        background: light-dark(
+          rgba(124, 58, 237, 0.08),
+          rgba(124, 58, 237, 0.14)
+        );
+        width: 620px;
+        height: 620px;
+        bottom: -15%;
+        right: -18%;
+        opacity: light-dark(0.8, 0.13);
+      }
+
+      /* ─────────────────────────────────────────
+       6. HERO
+    ───────────────────────────────────────── */
+      .hero {
+        grid-column: 1/-1;
+        grid-row: 1;
+        padding: 54px 48px 40px;
+        position: relative;
+        z-index: 2;
+        border-bottom: 1px solid var(--hero-border);
+        background: light-dark(rgba(255, 255, 255, 0.55), transparent);
+        backdrop-filter: light-dark(var(--backdrop), none);
+        -webkit-backdrop-filter: light-dark(var(--backdrop), none);
+      }
+      .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: var(--f-2xs);
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+      }
+      .name-block {
+        display: flex;
+        align-items: baseline;
+        gap: 0.22em;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .n1,
+      .n2 {
+        font-family: "Syne", sans-serif;
+        font-size: var(--f-hero);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.045em;
+      }
+      .n1 {
+        color: transparent;
+        -webkit-text-stroke: 2px var(--text-primary);
+      }
+      .n2 {
+        color: var(--text-primary);
+        text-shadow: light-dark(
+          0 0 45px rgba(0, 113, 227, 0.25),
+          0 0 45px rgba(0, 212, 255, 1)
+        );
+      }
+      .tagline {
+        font-size: var(--f-md);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--text-body);
+        margin: 20px 0 22px;
+      }
+      .tagline strong {
+        color: var(--accent);
+        font-style: normal;
+        font-weight: 500;
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--accent-subtle);
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        padding: 11px 26px 11px 17px;
+        border-radius: var(--r-pill);
+        box-shadow: 0 0 35px var(--accent-glow);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .sdot {
+        width: 11px;
+        height: 11px;
+        background: var(--accent);
+        border-radius: 50%;
+        box-shadow: 0 0 22px var(--accent);
+        animation: pulse 1.8s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+
+      /* ─────────────────────────────────────────
+       7. SIDEBAR
+    ───────────────────────────────────────── */
+      .sidebar {
+        grid-column: 2;
+        grid-row: 2;
+        background: light-dark(var(--sidebar-bg), var(--bg-surface));
+        backdrop-filter: light-dark(var(--backdrop), none);
+        -webkit-backdrop-filter: light-dark(var(--backdrop), none);
+        border-left: 1px solid var(--hero-border);
+        padding: 46px 32px 38px 20px;
+        display: flex;
+        flex-direction: column;
+        z-index: 2;
+      }
+      .sb {
+        margin-bottom: 26px;
+        padding-bottom: 26px;
+        border-bottom: 1px solid var(--hero-border);
+      }
+      .sb:last-child {
+        margin-top: auto;
+        border-bottom: none;
+      }
+      .sb-h {
+        font-family: "JetBrains Mono", monospace;
+        font-size: var(--f-2xs);
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 13px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .sb-h::before {
+        content: "◆";
+        color: var(--accent);
+        opacity: 0.65;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-right: 4px;
+      }
+      .chip {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        padding: 5px 12px;
+        border-radius: var(--r-pill);
+        background: var(--chip-bg);
+        border: 1px solid var(--chip-border);
+        color: var(--text-body);
+        backdrop-filter: light-dark(blur(8px), none);
+        -webkit-backdrop-filter: light-dark(blur(8px), none);
+      }
+      .chip.core {
+        background: var(--accent-subtle);
+        border-color: var(--accent-border);
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .contacts {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .ct {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.7px;
+        color: var(--text-body);
+        text-decoration: none;
+        line-height: 1.45;
+      }
+      .ct:hover {
+        color: var(--accent);
+      }
+      .ct svg {
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
+        margin-top: 1px;
+        fill: currentColor;
+        opacity: 0.5;
+      }
+      .ct:hover svg {
+        opacity: 1;
+      }
+
+      /* ─────────────────────────────────────────
+       8. MAIN AREA
+    ───────────────────────────────────────── */
+      .main-area {
+        grid-column: 1;
+        grid-row: 2;
+        padding: 50px 54px 46px;
+        position: relative;
+        z-index: 2;
+      }
+      .sh {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 34px 0 19px;
+      }
+      .sh:first-child {
+        margin-top: 0;
+      }
+      .sh-num {
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: var(--f-2xs);
+        letter-spacing: 0.16em;
+      }
+      .sh-label {
+        color: var(--text-primary);
+        font-family: "JetBrains Mono", monospace;
+        font-size: var(--f-xs);
+        letter-spacing: 0.23em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      .sh-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, var(--accent-glow), transparent);
+      }
+
+      .about {
+        font-size: var(--f-base);
+        line-height: 1.78;
+        margin-bottom: 22px;
+      }
+      .about strong {
+        color: var(--text-primary);
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 26px;
+      }
+      .pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.9px;
+        padding: 5px 13px;
+        border-radius: var(--r-pill);
+        background: var(--accent-subtle);
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+      }
+
+      /* ─────────────────────────────────────────
+       9. STATS (circular)
+    ───────────────────────────────────────── */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, clamp(90px, 10vw, 110px));
+        gap: 20px;
+        margin: 30px 0 42px;
+        justify-content: center;
+      }
+      .stat {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: var(--backdrop);
+        -webkit-backdrop-filter: var(--backdrop);
+        box-shadow:
+          var(--glass-shadow),
+          inset 0 1.5px 0 var(--glass-border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: clamp(90px, 10vw, 110px);
+        height: clamp(90px, 10vw, 110px);
+        border-radius: 50%;
+      }
+      .sv {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(16px, 2.5vw, 20px);
+        font-weight: 800;
+        color: var(--text-primary);
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+      }
+      .sv span {
+        color: var(--accent);
+      }
+      .sd {
+        font-size: clamp(6px, 0.9vw, 7.5px);
+        color: var(--text-body);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        margin-top: 5px;
+        line-height: 1.25;
+      }
+
+      /* ─────────────────────────────────────────
+       10. GLASS CARDS
+    ───────────────────────────────────────── */
+      .freelance-entry {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-left: 2px solid var(--accent);
+        border-radius: var(--r-card);
+        padding: 18px 24px;
+        margin-bottom: 14px;
+        backdrop-filter: var(--backdrop);
+        -webkit-backdrop-filter: var(--backdrop);
+        box-shadow:
+          var(--glass-shadow),
+          inset 0 1.5px 0 var(--glass-border);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .freelance-title {
+        font-family: "Syne", sans-serif;
+        font-size: var(--f-base);
+        font-weight: 700;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .freelance-desc {
+        font-size: 11.5px;
+        font-weight: 300;
+        color: var(--text-body);
+        line-height: 1.55;
+      }
+      .freelance-desc strong {
+        color: var(--text-primary);
+      }
+
+      .proj {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--r-card);
+        padding: 26px 28px;
+        margin-bottom: 18px;
+        backdrop-filter: var(--backdrop);
+        -webkit-backdrop-filter: var(--backdrop);
+        box-shadow:
+          var(--glass-shadow),
+          inset 0 1.5px 0 var(--glass-border);
+      }
+      .proj-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .proj-name {
+        font-family: "Syne", sans-serif;
+        font-size: var(--f-md);
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .proj-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .proj-badges {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border-radius: var(--r-pill);
+        padding: 3px 10px;
+        background: var(--accent-subtle);
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+      }
+      .proj-date {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        color: var(--text-meta);
+        white-space: nowrap;
+      }
+      .proj-stack {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.6px;
+        color: var(--accent);
+        margin: 9px 0 6px;
+      }
+      .proj-desc {
+        font-size: 12.6px;
+        line-height: 1.66;
+        margin-bottom: 16px;
+      }
+      .proj-desc strong {
+        color: var(--text-primary);
+      }
+      .proj-links {
+        display: flex;
+        gap: 18px;
+      }
+      .plink {
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.6px;
+        text-decoration: none;
+        position: relative;
+      }
+      .plink::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--accent);
+        transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .plink:hover::after {
+        width: 100%;
+      }
+
+      /* ─────────────────────────────────────────
+       11. EDUCATION
+    ───────────────────────────────────────── */
+      .edu-block {
+        padding-left: 20px;
+        border-left: 2px solid var(--accent-border);
+      }
+      .edu-name {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: var(--f-base);
+        color: var(--text-primary);
+      }
+      .edu-year {
+        color: var(--text-meta);
+        font-weight: 300;
+        font-size: 12px;
+        font-family: "DM Sans", sans-serif;
+      }
+      .edu-meta {
+        font-size: var(--f-sm);
+        font-weight: 300;
+        color: var(--text-body);
+        margin-top: 6px;
+      }
+      .edu-meta a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .edu-meta a:hover {
+        color: var(--accent);
+      }
+      .edu-certs {
+        font-size: 11px;
+        color: var(--text-meta);
+        margin-top: 4px;
+      }
+      .edu-certs a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .edu-certs a:hover {
+        color: var(--accent);
+      }
+      .edu-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--text-meta);
+      }
+
+      /* ─────────────────────────────────────────
+       12. HOVER INTERACTIONS
+    ───────────────────────────────────────── */
+      @media (hover: hover) {
+        .proj,
+        .freelance-entry,
+        .stat,
+        .chip,
+        .pill,
+        .plink,
+        .ct,
+        .status {
+          transition:
+            transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.25s ease,
+            background 0.25s ease,
+            color 0.2s ease;
+        }
+        .proj:hover {
+          border-color: var(--accent-border);
+          box-shadow:
+            0 0 0 1px var(--accent-glow),
+            0 24px 56px rgba(0, 0, 0, 0.22),
+            inset 0 1.5px 0 var(--glass-border);
+          background: light-dark(
+            rgba(255, 255, 255, 0.92),
+            rgba(255, 255, 255, 0.068)
+          );
+        }
+        .freelance-entry:hover {
+          border-color: var(--accent-border);
+          box-shadow:
+            -3px 0 18px var(--accent-glow),
+            0 20px 48px rgba(0, 0, 0, 0.18);
+          background: light-dark(
+            rgba(255, 255, 255, 0.92),
+            rgba(255, 255, 255, 0.068)
+          );
+        }
+        .stat:hover {
+          transform: scale(1.06);
+          border-color: var(--accent-border);
+          box-shadow:
+            0 0 0 1px var(--accent-glow),
+            0 0 28px var(--accent-glow),
+            0 0 56px var(--accent-subtle);
+        }
+        .stat:hover .sv {
+          color: var(--accent);
+        }
+        .chip:hover {
+          transform: scale(1.05);
+          background: var(--accent-subtle);
+          border-color: var(--accent-border);
+          color: var(--accent);
+        }
+        .chip.core:hover {
+          box-shadow: 0 0 12px var(--accent-glow);
+        }
+        .pill:hover {
+          background: light-dark(
+            rgba(0, 113, 227, 0.16),
+            rgba(0, 212, 255, 0.16)
+          );
+          box-shadow: 0 0 16px var(--accent-glow);
+          transform: translateY(-1px);
+        }
+        .plink:hover {
+          color: light-dark(#0055cc, #5de0ff);
+        }
+        .status:hover {
+          background: light-dark(
+            rgba(0, 113, 227, 0.14),
+            rgba(0, 212, 255, 0.14)
+          );
+          border-color: light-dark(
+            rgba(0, 113, 227, 0.55),
+            rgba(0, 212, 255, 0.55)
+          );
+          box-shadow:
+            0 0 24px var(--accent-glow),
+            0 0 48px var(--accent-subtle);
+          transform: translateY(-1px);
+        }
+        .glow1 {
+          animation: ambientPulse1 9s ease-in-out infinite;
+        }
+        .glow2 {
+          animation: ambientPulse2 11s ease-in-out infinite;
+        }
+        @keyframes ambientPulse1 {
+          0%,
+          100% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.08);
+          }
+        }
+        @keyframes ambientPulse2 {
+          0%,
+          100% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.06);
+          }
+        }
+      }
+
+      /* ─────────────────────────────────────────
+       13. ENTRANCE ANIMATIONS
+    ───────────────────────────────────────── */
+      @media screen {
+        @keyframes fadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(18px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .eyebrow {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.05s;
+        }
+        .name-block {
+          animation: fadeUp 0.6s ease both;
+          animation-delay: 0.15s;
+        }
+        .tagline {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.28s;
+        }
+        .status {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.38s;
+        }
+        .sh {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.1s;
+        }
+        .about {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.18s;
+        }
+        .pill-row {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.24s;
+        }
+        .stats {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.3s;
+        }
+        .freelance-entry {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.1s;
+        }
+        .proj:nth-child(1) {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.15s;
+        }
+        .proj:nth-child(2) {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.22s;
+        }
+        .proj:nth-child(3) {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.29s;
+        }
+        .proj:nth-child(4) {
+          animation: fadeUp 0.5s ease both;
+          animation-delay: 0.36s;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      /* ─────────────────────────────────────────
+       14. RESPONSIVE
+    ───────────────────────────────────────── */
+      @media (max-width: 700px) {
+        .stats {
+          grid-template-columns: repeat(2, clamp(90px, 10vw, 110px));
+        }
+      }
+      @media (max-width: 900px) {
+        .page {
+          grid-template-columns: 1fr 160px;
+        }
+        .hero {
+          padding: 40px 36px 30px;
+        }
+        .main-area {
+          padding: 36px 36px 30px;
+        }
+        .sidebar {
+          padding: 36px 14px 30px;
+        }
+      }
+      @media (max-width: 768px) {
+        .page {
+          grid-template-columns: 1fr 140px;
+        }
+        :root {
+          --f-hero: 44px;
+          --f-md: 13px;
+          --f-base: 12px;
+          --f-sm: 11px;
+          --f-xs: 9.5px;
+          --f-2xs: 8px;
+        }
+        .hero {
+          padding: 30px 22px 22px;
+        }
+        .main-area {
+          padding: 22px 22px 28px;
+        }
+        .sidebar {
+          padding: 22px 10px 22px;
+        }
+        .chips {
+          gap: 3px;
+        }
+        .chip {
+          font-size: 9px;
+          padding: 3px 7px;
+        }
+        .sv {
+          font-size: 17px;
+        }
+        .proj {
+          padding: 18px 20px;
+        }
+        .proj-desc {
+          font-size: 11px;
+        }
+        .theme-toggle {
+          top: 10px;
+          right: 10px;
+        }
+      }
+      @media (max-width: 540px) {
+        .page {
+          grid-template-columns: 1fr 120px;
+        }
+        :root {
+          --f-hero: 36px;
+          --f-md: 12px;
+          --f-base: 11px;
+          --f-sm: 10px;
+          --f-xs: 9px;
+          --f-2xs: 7.5px;
+        }
+        .hero {
+          padding: 22px 16px 18px;
+        }
+        .main-area {
+          padding: 18px 16px 22px;
+        }
+        .sidebar {
+          padding: 18px 8px 18px;
+        }
+        .chip {
+          font-size: 8.5px;
+          padding: 2px 6px;
+        }
+        .sv {
+          font-size: 15px;
+        }
+        .n1,
+        .n2 {
+          letter-spacing: -0.025em;
+        }
+        .proj {
+          border-radius: 28px;
+          padding: 14px 16px;
+        }
+        .proj-desc {
+          font-size: 10.5px;
+        }
+        .theme-toggle label {
+          width: 28px;
+          height: 28px;
+          font-size: 14px;
+        }
+      }
+
+      /* ─────────────────────────────────────────
+       PREMIUM APPLE LIQUID GLASS 2025 — LIGHT (Tinted Regular)
+       По HIG + macOS Tahoe / iOS 26 референсам (февраль 2026)
+    ───────────────────────────────────────── */
+
+      @media (prefers-color-scheme: light) {
+        :root:not(:has(#th-dark:checked)) body {
+          background: #f6f9ff;
+          min-height: 100vh;
+        }
+        :root:not(:has(#th-dark:checked)) .page {
+          background: transparent;
+        }
+
+        /* Очень мягкие, почти незаметные блобы (как у Apple в light) */
+        :root:not(:has(#th-dark:checked)) .glow1 {
+          background: radial-gradient(
+            circle at 20% 25%,
+            rgba(110, 160, 255, 0.26) 0%,
+            transparent 62%
+          );
+          width: 820px;
+          height: 820px;
+          top: -28%;
+          left: -22%;
+          opacity: 0.075;
+          filter: blur(92px);
+        }
+        :root:not(:has(#th-dark:checked)) .glow2 {
+          background: radial-gradient(
+            circle at 78% 82%,
+            rgba(155, 125, 255, 0.19) 0%,
+            transparent 68%
+          );
+          width: 740px;
+          height: 740px;
+          bottom: -24%;
+          right: -19%;
+          opacity: 0.065;
+          filter: blur(98px);
+        }
+
+        /* Основные переменные — премиум-палитра */
+        :root:not(:has(#th-dark:checked)) {
+          --bg-deep: #f6f9ff;
+          --bg-surface: #ffffff;
+          --glass: rgba(255, 255, 255, 0.89);
+          --glass-border: rgba(255, 255, 255, 0.68);
+          --glass-shadow:
+            0 10px 38px rgba(15, 23, 42, 0.055),
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+          --text-primary: #0f172a;
+          --text-body: #334155;
+          --text-meta: #64748b;
+          --accent: #1e40af;
+          --accent-glow: rgba(30, 64, 175, 0.12);
+          --accent-subtle: rgba(30, 64, 175, 0.085);
+          --accent-border: rgba(30, 64, 175, 0.24);
+          --hero-border: #e2e8f0;
+        }
+
+        /* Hero — лёгкий frosted panel */
+        :root:not(:has(#th-dark:checked)) .hero {
+          background: rgba(255, 255, 255, 0.74);
+          backdrop-filter: blur(32px) saturate(155%) brightness(1.05);
+          border-bottom: 1px solid #e2e8f0;
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        }
+
+        /* Sidebar */
+        :root:not(:has(#th-dark:checked)) .sidebar {
+          background: rgba(255, 255, 255, 0.83);
+          backdrop-filter: blur(24px) saturate(145%);
+          border-left: 1px solid #e2e8f0;
+        }
+
+        /* Glass-карточки — настоящий Liquid Glass */
+        :root:not(:has(#th-dark:checked)) .proj,
+        :root:not(:has(#th-dark:checked)) .freelance-entry,
+        :root:not(:has(#th-dark:checked)) .stat {
+          background: rgba(255, 255, 255, 0.89);
+          border: 1px solid rgba(255, 255, 255, 0.68);
+          backdrop-filter: blur(28px) saturate(160%) brightness(1.08);
+          box-shadow: var(--glass-shadow);
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+        }
+
+        /* Specular highlight — жидкий блик сверху (самое важное!) */
+        :root:not(:has(#th-dark:checked)) .proj::before,
+        :root:not(:has(#th-dark:checked)) .freelance-entry::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.78) 0%,
+            rgba(255, 255, 255, 0.28) 24%,
+            transparent 52%
+          );
+          z-index: 1;
+          pointer-events: none;
+        }
+
+        /* Тонкий премиум rim */
+        :root:not(:has(#th-dark:checked)) .proj::after,
+        :root:not(:has(#th-dark:checked)) .freelance-entry::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          padding: 1px;
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.94) 0%,
+            rgba(215, 230, 255, 0.48) 35%,
+            rgba(255, 255, 255, 0.72) 100%
+          );
+          -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+          -webkit-mask-composite: xor;
+          mask-composite: exclude;
+          z-index: 2;
+          pointer-events: none;
+        }
+
+        /* Статы */
+        :root:not(:has(#th-dark:checked)) .stat {
+          background: rgba(255, 255, 255, 0.89);
+          border: 1px solid rgba(255, 255, 255, 0.68);
+        }
+
+        /* Чипы и pills — чистые и премиальные */
+        :root:not(:has(#th-dark:checked)) .chip {
+          background: rgba(255, 255, 255, 0.92);
+          border: 1px solid #e2e8f0;
+          color: #334155;
+          box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset;
+        }
+        :root:not(:has(#th-dark:checked)) .chip.core {
+          background: rgba(30, 64, 175, 0.09);
+          border-color: rgba(30, 64, 175, 0.25);
+          color: #1e40af;
+        }
+        :root:not(:has(#th-dark:checked)) .pill,
+        :root:not(:has(#th-dark:checked)) .badge {
+          background: rgba(255, 255, 255, 0.88);
+          border: 1px solid #e2e8f0;
+          color: #1e40af;
+        }
+
+        /* Текст и акценты */
+        :root:not(:has(#th-dark:checked)) .n1 {
+          -webkit-text-stroke: 2px #0f172a;
+        }
+        :root:not(:has(#th-dark:checked)) .n2 {
+          color: #0f172a;
+          text-shadow: 0 2px 24px rgba(30, 64, 175, 0.14);
+        }
+        :root:not(:has(#th-dark:checked)) .eyebrow,
+        :root:not(:has(#th-dark:checked)) .sb-h,
+        :root:not(:has(#th-dark:checked)) .sh-num,
+        :root:not(:has(#th-dark:checked)) .proj-stack,
+        :root:not(:has(#th-dark:checked)) .plink {
+          color: #1e40af;
+        }
+        :root:not(:has(#th-dark:checked)) .sh-label {
+          color: #0f172a;
+        }
+        :root:not(:has(#th-dark:checked)) .about,
+        :root:not(:has(#th-dark:checked)) .proj-desc,
+        :root:not(:has(#th-dark:checked)) .freelance-desc {
+          color: #334155;
+        }
+      }
+
+      /* ─────────────────────────────────────────
+       16. PRINT — ATS-FRIENDLY A4
+    ───────────────────────────────────────── */
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 0;
+        }
+
+        html,
+        body {
+          width: 210mm !important;
+          background: #080b12 !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        *,
+        *::before,
+        *::after {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          forced-color-adjust: none !important;
+          transition: none !important;
+          animation: none !important;
+          box-shadow: none !important;
+          text-shadow: none !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+        }
+        :root {
+          --f-hero: 42px !important;
+          --f-base: 10.8px !important;
+          --f-md: 12.5px !important;
+          --f-sm: 10.5px !important;
+          --f-xs: 9.2px !important;
+          --f-2xs: 8px !important;
+          --glass: #131b2d !important;
+          --glass-border: #1c2b42 !important;
+          --bg-surface: #0c1320 !important;
+          --bg-deep: #080b12 !important;
+          --text-body: #8b9ab8 !important;
+          --text-primary: #f0f4ff !important;
+          --accent: #00d4ff !important;
+          --accent-glow: rgba(0, 212, 255, 0.15) !important;
+          --accent-subtle: rgba(0, 212, 255, 0.08) !important;
+          --accent-border: rgba(0, 212, 255, 0.32) !important;
+          --text-meta: rgba(139, 154, 184, 0.6) !important;
+          --chip-bg: #131b2d !important;
+          --chip-border: #1c2b42 !important;
+          --sidebar-bg: #0c1320 !important;
+          --hero-border: rgba(255, 255, 255, 0.08) !important;
+          --r-card: 14px !important;
+          --r-inner: 10px !important;
+        }
+
+        .theme-toggle {
+          display: none !important;
+        }
+        .ambient,
+        .glow1,
+        .glow2 {
+          display: none !important;
+        }
+
+        .page {
+          width: 210mm !important;
+          max-width: 210mm !important;
+          height: 297mm !important;
+          margin: 0 !important;
+          overflow: hidden !important;
+          background: #080b12 !important;
+          display: grid !important;
+          grid-template-columns: 1fr 182px !important;
+          grid-template-rows: auto 1fr !important;
+        }
+        .hero {
+          grid-column: 1 !important;
+          grid-row: 1 !important;
+          padding: 16px 32px 10px !important;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+        }
+        .eyebrow {
+          margin-bottom: 8px !important;
+          letter-spacing: 0.28em !important;
+          color: #00d4ff !important;
+        }
+        .name-block {
+          margin-bottom: 8px !important;
+        }
+        .n1 {
+          -webkit-text-stroke: 2px #f0f4ff !important;
+          color: transparent !important;
+        }
+        .n2 {
+          color: #f0f4ff !important;
+        }
+        .tagline {
+          margin: 7px 0 9px !important;
+          font-size: 11.5px !important;
+          color: #8b9ab8 !important;
+        }
+        .tagline strong {
+          color: #00d4ff !important;
+        }
+        .status {
+          font-size: 10px !important;
+          padding: 6px 18px 6px 12px !important;
+          letter-spacing: 0.18em !important;
+          border: 1px solid rgba(0, 212, 255, 0.35) !important;
+          background: rgba(0, 212, 255, 0.08) !important;
+          color: #00d4ff !important;
+        }
+        .sdot {
+          width: 8px !important;
+          height: 8px !important;
+          background: #00d4ff !important;
+        }
+
+        .sidebar {
+          grid-column: 2 !important;
+          grid-row: 1 / span 2 !important;
+          padding: 18px 12px 18px !important;
+          background: #0c1320 !important;
+          border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: space-between !important;
+          overflow: hidden !important;
+        }
+        .sb {
+          margin: 0 !important;
+          padding: 0 0 8px !important;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+        }
+        .sb:last-child {
+          border-top: none !important;
+          padding-top: 8px !important;
+          margin-top: 0 !important;
+          border-bottom: none !important;
+        }
+        .sb-h {
+          margin-bottom: 6px !important;
+          font-size: 7.5px !important;
+          letter-spacing: 0.24em !important;
+          color: #00d4ff !important;
+        }
+        .chips {
+          gap: 4px !important;
+        }
+        .chip {
+          font-size: 8.3px !important;
+          padding: 3px 7px !important;
+          background: #131b2d !important;
+          border: 1px solid #1c2b42 !important;
+          color: #8b9ab8 !important;
+        }
+        .chip.core {
+          background: #092234 !important;
+          border: 1px solid rgba(0, 212, 255, 0.38) !important;
+          color: #00d4ff !important;
+        }
+        .contacts {
+          gap: 7px !important;
+        }
+        .ct {
+          font-size: 8px !important;
+          color: #8b9ab8 !important;
+          gap: 6px !important;
+        }
+        .ct svg {
+          width: 10px !important;
+          height: 10px !important;
+          opacity: 0.5 !important;
+        }
+
+        .main-area {
+          grid-column: 1 !important;
+          grid-row: 2 !important;
+          padding: 12px 32px 14px !important;
+          overflow: hidden !important;
+        }
+        .sh {
+          margin: 10px 0 7px !important;
+        }
+        .sh:first-child {
+          margin-top: 0 !important;
+        }
+        .sh-num {
+          color: #00d4ff !important;
+        }
+        .sh-label {
+          font-size: var(--f-xs) !important;
+          letter-spacing: 0.2em !important;
+          color: #f0f4ff !important;
+        }
+        .sh-line {
+          background: linear-gradient(
+            90deg,
+            rgba(0, 212, 255, 0.25),
+            transparent
+          ) !important;
+        }
+        .about {
+          font-size: 10.3px !important;
+          line-height: 1.52 !important;
+          margin-bottom: 9px !important;
+        }
+        .about strong {
+          color: #f0f4ff !important;
+        }
+        .pill-row {
+          margin-bottom: 10px !important;
+          gap: 4px !important;
+        }
+        .pill {
+          font-size: 8.6px !important;
+          padding: 3px 10px !important;
+          background: rgba(0, 212, 255, 0.08) !important;
+          border: 1px solid rgba(0, 212, 255, 0.3) !important;
+          color: #00d4ff !important;
+        }
+
+        .stats {
+          margin: 0 0 12px !important;
+          gap: 0 !important;
+          grid-template-columns: repeat(4, 1fr) !important;
+          justify-items: center !important;
+          justify-content: stretch !important;
+          width: 100% !important;
+        }
+        .stat {
+          width: 88px !important;
+          height: 88px !important;
+          border-radius: 44px !important;
+          background: #131b2d !important;
+          border: 1px solid rgba(0, 212, 255, 0.22) !important;
+        }
+        .sv {
+          font-size: 15px !important;
+          color: #f0f4ff !important;
+        }
+        .sv span {
+          color: #00d4ff !important;
+        }
+        .sd {
+          font-size: 6px !important;
+          margin-top: 3px !important;
+          color: #8b9ab8 !important;
+        }
+
+        .freelance-entry {
+          margin-bottom: 8px !important;
+          padding: 8px 16px !important;
+          border-radius: 16px !important;
+          background: #131b2d !important;
+          border: 1px solid #1c2b42 !important;
+          border-left: 2px solid #00d4ff !important;
+          gap: 2px !important;
+        }
+        .freelance-title {
+          font-size: 10.8px !important;
+          gap: 8px !important;
+          color: #f0f4ff !important;
+        }
+        .freelance-title .proj-date {
+          color: rgba(139, 154, 184, 0.6) !important;
+        }
+        .freelance-desc {
+          font-size: 9px !important;
+          line-height: 1.38 !important;
+          color: #8b9ab8 !important;
+        }
+        .freelance-desc strong {
+          color: #f0f4ff !important;
+        }
+
+        .proj {
+          margin-bottom: 8px !important;
+          padding: 9px 14px !important;
+          background: #131b2d !important;
+          border: 1px solid #1c2b42 !important;
+        }
+        .proj-head {
+          margin-bottom: 2px !important;
+          gap: 4px !important;
+        }
+        .proj-name {
+          font-size: 11.5px !important;
+          color: #f0f4ff !important;
+        }
+        .proj-date {
+          font-size: 7.5px !important;
+          color: rgba(139, 154, 184, 0.6) !important;
+        }
+        .badge {
+          font-size: 7px !important;
+          padding: 2px 7px !important;
+          background: rgba(0, 212, 255, 0.08) !important;
+          border-color: rgba(0, 212, 255, 0.28) !important;
+          color: #00d4ff !important;
+        }
+        .proj-stack {
+          margin: 3px 0 2px !important;
+          font-size: 8.5px !important;
+          color: #00d4ff !important;
+          line-height: 1.38 !important;
+        }
+        .proj-desc {
+          font-size: 9px !important;
+          margin-bottom: 4px !important;
+          line-height: 1.4 !important;
+          color: #8b9ab8 !important;
+        }
+        .proj-desc strong {
+          color: #f0f4ff !important;
+        }
+        .proj-links {
+          gap: 12px !important;
+        }
+        .plink {
+          font-size: 7.8px !important;
+          color: #00d4ff !important;
+        }
+        .plink::after {
+          display: none !important;
+        }
+
+        .edu-block {
+          padding-left: 14px !important;
+          border-left: 2px solid rgba(0, 212, 255, 0.28) !important;
+        }
+        .edu-name {
+          font-size: 11px !important;
+          color: #f0f4ff !important;
+        }
+        .edu-year {
+          color: rgba(139, 154, 184, 0.6) !important;
+        }
+        .edu-meta {
+          font-size: 9.2px !important;
+          color: #8b9ab8 !important;
+          margin-top: 4px !important;
+        }
+        .edu-certs {
+          font-size: 9px !important;
+          color: rgba(139, 154, 184, 0.65) !important;
+          margin-top: 3px !important;
+        }
+        .edu-tag {
+          font-size: 8px !important;
+          color: rgba(139, 154, 184, 0.7) !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── THEME TOGGLE ── -->
+    <div
+      class="theme-toggle"
+      role="radiogroup"
+      aria-label="Выбор темы оформления"
+    >
+      <input type="radio" id="th-auto" name="theme" checked />
+      <input type="radio" id="th-light" name="theme" />
+      <input type="radio" id="th-dark" name="theme" />
+      <label
+        for="th-auto"
+        class="tl-auto"
+        title="Авто (по системе)"
+        aria-label="Авто"
+      >
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+          />
+        </svg>
+      </label>
+      <label
+        for="th-light"
+        class="tl-light"
+        title="Светлая тема"
+        aria-label="Светлая"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <line x1="12" y1="2" x2="12" y2="4" />
+          <line x1="12" y1="20" x2="12" y2="22" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="2" y1="12" x2="4" y2="12" />
+          <line x1="20" y1="12" x2="22" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+      </label>
+      <label
+        for="th-dark"
+        class="tl-dark"
+        title="Тёмная тема"
+        aria-label="Тёмная"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          stroke="none"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+        </svg>
+      </label>
+    </div>
+
+    <!-- ══ SVG FILTERS: Liquid Glass refraction (Chrome) ══ -->
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute; overflow: hidden; pointer-events: none"
+      aria-hidden="true"
+    >
+      <defs>
+        <filter
+          id="lg-refract"
+          x="-20%"
+          y="-20%"
+          width="140%"
+          height="140%"
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.006 0.006"
+            numOctaves="3"
+            seed="42"
+            result="noise"
+          />
+          <feGaussianBlur in="noise" stdDeviation="3" result="blurred" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="blurred"
+            scale="18"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="displaced"
+          />
+          <feComposite in="displaced" in2="SourceGraphic" operator="in" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="page">
+      <div class="ambient">
+        <div class="glow1"></div>
+        <div class="glow2"></div>
+      </div>
+
+      <!-- ══════════════════ HERO ══════════════════ -->
+      <header class="hero">
+        <div class="eyebrow">
+          Frontend Developer · React · Next.js · TypeScript
+        </div>
+        <div class="name-block">
+          <span class="n1">АРТЁМ&nbsp;</span>
+          <span class="n2">САФРОНОВ</span>
+        </div>
+        <p class="tagline">
+          React · TypeScript · UI-библиотеки · Тестирование · CI/CD
+        </p>
+        <a
+          class="status"
+          href="https://linkedin.com/in/artyhoo"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="sdot"></span> OPEN TO OPPORTUNITIES
+        </a>
+      </header>
+
+      <!-- ══════════════════ SIDEBAR ══════════════════ -->
+      <aside class="sidebar">
+        <div class="sb">
+          <div class="sb-h">Frontend</div>
+          <div class="chips">
+            <span class="chip core">React 19</span>
+            <span class="chip core">Next.js 15</span>
+            <span class="chip core">Apollo GQL</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">Tailwind 4</span>
+            <span class="chip">CSS Modules</span>
+            <span class="chip">TanStack Query</span>
+            <span class="chip">Shadcn/ui</span>
+            <span class="chip">FSD</span>
+            <span class="chip">Zod</span>
+            <span class="chip">UI/UX</span>
+          </div>
+        </div>
+        <div class="sb">
+          <div class="sb-h">Testing</div>
+          <div class="chips">
+            <span class="chip core">Jest/Vitest</span>
+            <span class="chip core">Storybook</span>
+            <span class="chip">Playwright</span>
+            <span class="chip">RTL</span>
+          </div>
+        </div>
+        <div class="sb">
+          <div class="sb-h">Работа с данными</div>
+          <div class="chips">
+            <span class="chip core">REST API</span>
+            <span class="chip core">GraphQL</span>
+            <span class="chip">Apollo Client</span>
+            <span class="chip">React Query</span>
+            <span class="chip">Supabase</span>
+            <span class="chip">Drizzle ORM</span>
+            <span class="chip">Zod</span>
+          </div>
+        </div>
+        <div class="sb">
+          <div class="sb-h">Инструменты</div>
+          <div class="chips">
+            <span class="chip core">Git/GitHub</span>
+            <span class="chip core">CI/CD</span>
+            <span class="chip">GitHub Actions</span>
+            <span class="chip">Figma</span>
+            <span class="chip">Webpack/Vite</span>
+          </div>
+        </div>
+        <div class="sb">
+          <div class="sb-h">Изучаю</div>
+          <div class="chips">
+            <span class="chip core">Rust</span>
+            <span class="chip core">WebAssembly</span>
+            <span class="chip">600+ LeetCode</span>
+            <span class="chip">Паттерны GoF</span>
+          </div>
+        </div>
+        <div class="sb">
+          <div class="sb-h">Контакты</div>
+          <div class="contacts">
+            <a class="ct" href="/cdn-cgi/l/email-protection#f79392819685838e9f9898b7909a969e9bd994989a">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span class="__cf_email__" data-cfemail="c9adacbfa8bbbdb0a1a6a689aea4a8a0a5e7aaa6a4">[email&#160;protected]</span>
+            </a>
+            <a
+              class="ct"
+              href="https://github.com/Yhooi2"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+                />
+              </svg>
+              github.com/Yhooi2
+            </a>
+            <a
+              class="ct"
+              href="https://linkedin.com/in/artyhoo"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+              linkedin.com/in/artyhoo
+            </a>
+            <a
+              class="ct"
+              href="https://t.me/ArtYhoo"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+                />
+              </svg>
+              t.me/ArtYhoo
+            </a>
+            <a
+              class="ct"
+              href="https://leetcode.com/u/Yhooi2"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M13.483 0a1.374 1.374 0 00-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 00-1.209 2.104 5.35 5.35 0 00-.125.513 5.527 5.527 0 00.062 2.362 5.83 5.83 0 00.349 1.017 5.938 5.938 0 001.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 00-1.951-.003l-2.396 2.392a3.021 3.021 0 01-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 01.066-.523 2.545 2.545 0 01.619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 00-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0013.483 0zm-2.866 12.815a1.38 1.38 0 00-1.38 1.382 1.38 1.38 0 001.38 1.382H20.79a1.38 1.38 0 001.38-1.382 1.38 1.38 0 00-1.38-1.382z"
+                />
+              </svg>
+              leetcode.com/u/Yhooi2
+            </a>
+            <span class="ct">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Краснодар / Удалённо
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ══════════════════ MAIN ══════════════════ -->
+      <main class="main-area">
+        <div class="sh">
+          <span class="sh-num">00/</span><span class="sh-label">О себе</span
+          ><span class="sh-line"></span>
+        </div>
+        <p class="about">
+          Frontend-разработчик с 3 годами разработки веб-приложений на React/Next.js,
+          включая <strong>коммерческие проекты (ИП)</strong>. Опубликовал
+          UI-библиотеку на NPM (28+ звёзд). Фокус на качестве кода,
+          тестировании (90%+ покрытие), производительности и доступности.
+          Изучаю <strong>Rust/WebAssembly</strong> для высокопроизводительного фронтенда.
+        </p>
+        <div class="pill-row">
+          <span class="pill">REST · GraphQL</span>
+          <span class="pill">Тесты · 90%+ coverage</span>
+          <span class="pill">CI/CD · GitHub Actions</span>
+          <span class="pill">Performance</span>
+          <span class="pill">WCAG 2.1 AA</span>
+          <span class="pill">SSR · SSG</span>
+          <span class="pill">UI/UX · Figma</span>
+          <span class="pill">Rust · WASM</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="sv">ИП <span style="font-size: 1.15em">↗</span></div>
+            <div class="sd">Контракт · н.в.</div>
+          </div>
+          <div class="stat">
+            <div class="sv">4<span>+</span></div>
+            <div class="sd">задеплоенных проектов</div>
+          </div>
+          <div class="stat">
+            <div class="sv">NPM <span>✓</span></div>
+            <div class="sd">
+              published lib<br /><small>shadcn-glass-ui</small>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="sv">28 <span>★</span></div>
+            <div class="sd">
+              GitHub Stars<br /><small>shadcn-glass-ui</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="sh">
+          <span class="sh-num">01/</span
+          ><span class="sh-label">Коммерческий опыт</span
+          ><span class="sh-line"></span>
+        </div>
+
+        <div class="freelance-entry">
+          <div class="freelance-title">
+            Контрактная Frontend-разработка (ИП)
+            <span class="proj-date">н.в.</span>
+          </div>
+          <div class="freelance-desc">
+            Разработка встраиваемых динамических виджетов с таблицами и
+            графиками для
+            <strong>корпоративных клиентов (B2B)</strong>. Вёрстка по макетам Figma,
+            согласование требований с заказчиком, итеративная доработка.
+            React, TypeScript, адаптивная вёрстка.
+          </div>
+        </div>
+
+        <div class="sh">
+          <span class="sh-num">02/</span
+          ><span class="sh-label">Проекты и Open Source</span
+          ><span class="sh-line"></span>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <span class="proj-name">shadcn-glass-ui</span>
+            <div class="proj-meta">
+              <div class="proj-badges">
+                <span class="badge">★ 28</span>
+                <span class="badge">npm</span>
+                <span class="badge">open source</span>
+              </div>
+              <span class="proj-date">2024 — н.в.</span>
+            </div>
+          </div>
+          <div class="proj-stack">
+            React 19 · TypeScript 5.9 · Tailwind 4 · Storybook 10 · Vitest 4 ·
+            GitHub Actions
+          </div>
+          <p class="proj-desc">
+            Опубликованная npm-библиотека:
+            <strong>55+ glassmorphism-компонентов</strong>. 1355+ тестов, WCAG
+            2.1 AA, CI/CD. Принята в registry.directory.
+          </p>
+          <div class="proj-links">
+            <a
+              class="plink"
+              href="https://yhooi2.github.io/shadcn-glass-ui-library/"
+              target="_blank"
+              rel="noopener"
+              >Docs</a
+            >
+            <a
+              class="plink"
+              href="https://www.npmjs.com/package/shadcn-glass-ui"
+              target="_blank"
+              rel="noopener"
+              >npm</a
+            >
+            <a
+              class="plink"
+              href="https://github.com/Yhooi2/shadcn-glass-ui-library"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+          </div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <span class="proj-name">Wildhaven</span>
+            <div class="proj-meta">
+              <div class="proj-badges">
+                <span class="badge">commercial</span>
+                <span class="badge">deployed</span>
+                <span class="badge">live</span>
+              </div>
+              <span class="proj-date">2024</span>
+            </div>
+          </div>
+          <div class="proj-stack">
+            Next.js 15 · React 19 · PostgreSQL · TanStack Query · Tailwind CSS
+          </div>
+          <p class="proj-desc">
+            <strong>Задеплоенная</strong> booking-платформа аренды кабин:
+            авторизация, фильтрация, бронирование, личный кабинет.
+          </p>
+          <div class="proj-links">
+            <a
+              class="plink"
+              href="https://wildhaven-website.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Site</a
+            >
+            <a
+              class="plink"
+              href="https://wildhaven-embedded.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Guest area</a
+            >
+            <a
+              class="plink"
+              href="https://github.com/Yhooi2/Wildhaven-website"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+          </div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <span class="proj-name">nextjs-vitest-playwright</span>
+            <div class="proj-meta">
+              <div class="proj-badges">
+                <span class="badge">template</span>
+                <span class="badge">testing</span>
+              </div>
+              <span class="proj-date">2024</span>
+            </div>
+          </div>
+          <div class="proj-stack">
+            Next.js 15 · TypeScript · Vitest · Playwright e2e · Storybook ·
+            Drizzle ORM · Zod
+          </div>
+          <p class="proj-desc">
+            Шаблон с полным покрытием тестами на всех уровнях: unit,
+            компоненты, e2e. CI/CD via GitHub Actions.
+          </p>
+          <div class="proj-links">
+            <a
+              class="plink"
+              href="https://github.com/Yhooi2/nextjs-vitest-playwright"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+          </div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <span class="proj-name">GitHub User Analytics</span>
+            <div class="proj-meta">
+              <div class="proj-badges">
+                <span class="badge">pet</span>
+                <span class="badge">in progress</span>
+              </div>
+              <span class="proj-date">2025 — н.в.</span>
+            </div>
+          </div>
+          <div class="proj-stack">
+            React 19 · TypeScript · Apollo GraphQL · Tailwind 4 · Shadcn/ui
+          </div>
+          <p class="proj-desc">
+            Аналитика GitHub-профилей через GraphQL API. Планируется AI-оценка
+            профиля разработчика.
+          </p>
+          <div class="proj-links">
+            <a
+              class="plink"
+              href="https://github-users-inf.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Demo</a
+            >
+            <a
+              class="plink"
+              href="https://github.com/Yhooi2/github-users"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+          </div>
+        </div>
+
+        <div class="sh">
+          <span class="sh-num">03/</span
+          ><span class="sh-label">Образование</span
+          ><span class="sh-line"></span>
+        </div>
+        <div class="edu-block">
+          <div class="edu-name">
+            МФПУ · Профильное IT образование
+            <span class="edu-year"> · Frontend · 2026</span>
+          </div>
+          <div class="edu-meta">
+            <span class="edu-tag">курсы</span> &nbsp;·&nbsp; МФТИ &nbsp;·&nbsp;
+            <a
+              href="https://stepik.org/org/compscicenter"
+              target="_blank"
+              rel="noopener"
+              >CS Center</a
+            >
+            &nbsp;·&nbsp;
+            <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener"
+              >Harvard CS50</a
+            >
+            &nbsp;·&nbsp;
+            <a href="https://stepik.org/org/fefu" target="_blank" rel="noopener"
+              >ДВФУ</a
+            >
+          </div>
+          <div class="edu-certs">
+            <a
+              href="https://stepik.org/cert/2340486"
+              target="_blank"
+              rel="noopener"
+              >Тренажер SQL</a
+            >
+            &nbsp;·&nbsp;
+            <a
+              href="https://stepik.org/cert/2331544"
+              target="_blank"
+              rel="noopener"
+              >Введение в БД</a
+            >
+            &nbsp;·&nbsp;
+            <a
+              href="https://stepik.org/cert/2346365"
+              target="_blank"
+              rel="noopener"
+              >Linux</a
+            >
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!--
+  ═══════════════════════════════════════════════════
+   JOB SEARCH APPENDIX (private notes)
+  ═══════════════════════════════════════════════════
+  Стратегия поиска 2026:
+  • 50+ заявок/месяц (HH, LinkedIn, Habr Career)
+  • Cold DM в LinkedIn с прямой ссылкой на этот HTML
+  • Referrals (70% найма) — приоритет
+  • STAR-истории по каждому проекту наготове
+  • Tailoring: скопировать файл, сменить заголовок/about (2 мин)
+  • PDF для ATS: wkhtmltopdf --page-size A4 cv.html cv.pdf
+  ════════════�
